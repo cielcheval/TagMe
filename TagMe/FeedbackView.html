@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('style'); ?>
+  </head>
+  <body>
+    <h2>フィードバック確認</h2>
+    <label>ユーザー名：</label>
+    <input type="text" id="user">
+    <button onclick="load()">表示</button>
+
+    <div id="result"></div>
+
+    <script>
+      function load() {
+        const user = document.getElementById('user').value;
+        google.script.run.withSuccessHandler(render).getFeedbacks(user);
+      }
+
+      function render(list) {
+        const result = document.getElementById('result');
+        if (!list.length) {
+          result.innerHTML = "<p>該当データがありません。</p>";
+          return;
+        }
+        const fb = list[list.length - 1]; // 最新データ
+        result.innerHTML = `
+          <h3>${fb.user}</h3>
+          <p><b>ポジティブ:</b> ${fb.positive.join(", ")}</p>
+          <p><b>ネガティブ:</b> ${fb.negative.join(", ")}</p>
+        `;
+      }
+    </script>
+  </body>
+</html>

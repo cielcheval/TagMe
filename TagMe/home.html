@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('style'); ?>
+  </head>
+  <body>
+    <h1>フィードバック管理アプリ</h1>
+    <p>以下のメニューから操作を選択してください。</p>
+
+    <div class="menu">
+      <button onclick="goTo('input')">フィードバック入力</button>
+      <button onclick="goTo('view')">フィードバック確認</button>
+    </div>
+
+    <script>
+      function goTo(page) {
+        window.open(
+          `?page=${page}`,
+          "_self"
+        );
+      }
+    </script>
+  </body>
+</html>

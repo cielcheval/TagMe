@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <base target="_top">
+    <?!= include('style'); ?>
+  </head>
+  <body>
+    <h2>フィードバック入力</h2>
+    <label>対象ユーザー：</label>
+    <input type="text" id="user" placeholder="例：田中太郎"><br><br>
+
+    <h3>ポジティブ要素</h3>
+    <textarea id="positive" placeholder="#即レス #信頼 #社交的"></textarea>
+
+    <h3>ネガティブ要素</h3>
+    <textarea id="negative" placeholder="#多忙 #優柔不断 #感情的になりやすい"></textarea>
+
+    <button onclick="submitFeedback()">送信</button>
+
+    <script>
+      function submitFeedback() {
+        const data = {
+          user: document.getElementById('user').value,
+          positive: document.getElementById('positive').value.split(/[\s,　]+/).filter(Boolean),
+          negative: document.getElementById('negative').value.split(/[\s,　]+/).filter(Boolean)
+        };
+        google.script.run
+          .withSuccessHandler(msg => alert(msg))
+          .saveFeedback(data);
+      }
+    </script>
+  </body>
+</html>
